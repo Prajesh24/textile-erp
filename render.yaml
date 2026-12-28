@@ -1,0 +1,41 @@
+databases:
+  - name: textile-erp-db
+    databaseName: textile_erp
+    user: textile
+
+services:
+  - type: web
+    name: textile-erp-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/docs/
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.prod
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: textile-erp-db
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: textile-erp-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: textile-erp-db
+          property: password
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: textile-erp-db
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: textile-erp-db
+          property: port
