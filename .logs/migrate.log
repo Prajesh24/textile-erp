@@ -1,4 +1,0 @@
-Operations to perform:
-  Apply all migrations: accounting, accounts_users, admin, auth, contenttypes, core, inventory, masters, production, purchases, sales, sessions, token_blacklist
-Running migrations:
-  No migrations to apply.

@@ -1,1 +1,0 @@
-/Users/prajesh/textile-erp/backend/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/postgres "-D" "/Users/prajesh/textile-erp/.pgdata" "-h" "" "-k" "/Users/prajesh/textile-erp/.pgdata"
